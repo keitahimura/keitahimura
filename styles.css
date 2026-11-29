@@ -1275,6 +1275,29 @@ footer {
         margin: 0 auto;
     }
 
+    .books-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        justify-items: center;
+        gap: 0.75rem;
+    }
+
+    .book-card {
+        width: 100%;
+        max-width: 220px;
+    }
+
+    .book-card-copy {
+        padding: 0.65rem;
+    }
+
+    .book-card-copy h3 {
+        font-size: 0.9rem;
+    }
+
+    .book-card-copy p {
+        font-size: 0.75rem;
+    }
+
     .works-tabs {
         flex-wrap: wrap;
     }
