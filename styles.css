@@ -615,6 +615,16 @@ h2 {
     display: none;
 }
 
+#my-works .work-item img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+#my-works .work-item--portrait img {
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+}
+
 #my-works-choice:checked ~ .works-panels #my-works,
 #other-works-choice:checked ~ .works-panels #other-works {
     display: block;
