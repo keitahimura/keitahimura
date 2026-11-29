@@ -351,6 +351,69 @@ h2 {
     color: var(--white);
 }
 
+/* === BOOKS SECTION === */
+.books {
+    background-color: rgba(10, 10, 10, 0.55);
+}
+
+.books h2 {
+    text-align: center;
+}
+
+.books-intro {
+    max-width: 600px;
+    margin: -1rem auto 2rem;
+    color: var(--light-gray);
+    text-align: center;
+}
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 220px));
+    justify-content: center;
+    gap: 1rem;
+}
+
+.book-card {
+    overflow: hidden;
+    border: 1px solid #222;
+    background: rgba(10, 10, 10, 0.8);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.book-card:hover {
+    border-color: var(--red);
+    transform: translateY(-3px);
+}
+
+.book-cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    background: var(--dark-gray);
+}
+
+.book-card-copy {
+    padding: 0.85rem 1rem 1rem;
+}
+
+.book-card-copy h3 {
+    margin-bottom: 0.2rem;
+    font-size: 1rem;
+}
+
+.book-card-copy p {
+    color: var(--light-gray);
+    font-size: 0.9rem;
+}
+
+.book-card-copy .book-author {
+    margin-bottom: 0.65rem;
+    color: var(--red);
+    font-size: 0.8rem;
+}
+
 /* === SCHOOL TIMELINE === */
 .school-timeline {
     background-color: rgba(10, 10, 10, 0.55);
