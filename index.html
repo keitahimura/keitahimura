@@ -39,7 +39,14 @@
     <section id="about" class="about">
         <div class="container">
             <div class="about-grid">
-                <img src="my-photo.jpg" alt="athena bundalian">
+                <div class="about-photo-viewer">
+                    <img id="about-photo" src="my-photo.jpg" alt="Athena Bundalian portrait">
+                    <div class="about-photo-controls" aria-label="Photo navigation">
+                        <button class="about-photo-button" id="about-photo-previous" type="button" aria-label="Previous photo">&larr;</button>
+                        <span id="about-photo-position" aria-live="polite">1 / 2</span>
+                        <button class="about-photo-button" id="about-photo-next" type="button" aria-label="Next photo">&rarr;</button>
+                    </div>
+                </div>
                 <div class="about-text">
                     <div class="about-tabs-switcher" role="group" aria-label="About section tabs">
                         <input class="about-tab-input" type="radio" name="about-tab" id="about-details-choice" checked>
@@ -93,7 +100,7 @@
         <div class="container">
             <span class="section-label">Bookshelf</span>
             <h2>Books I <span class="accent">Read</span></h2>
-            <p class="books-intro">A little shelf for the books that I love.</p>
+            <p class="books-intro">Showcasing this shelf of books that I love.</p>
             <div class="books-grid">
                 <article class="book-card">
                     <img class="book-cover" src="books%20i%20read/coraline.jpg" alt="Coraline book cover" loading="lazy">
@@ -156,10 +163,7 @@
                     <span class="section-label">Philosophy</span>
                     <h2>Breaking <span class="accent">Boundaries</span></h2>
                     <p>
-                        I enjoy being curious and exploring art in various forms, may it be digital or traditional. I am someone that firmly believes art is a form of expression that represents <em> existence. </em>
-                    </p>
-                    <p>
-                        I believe in timeless aesthetics that stand out yet remain elegant. Every detail matters, from the spacing between letters to the choice of colors that define a mood.
+                        I enjoy being curious and exploring art in various forms, may it be digital or traditional. I am someone that firmly believes art is a form of expression that represents <em> existence </em> and timeless aesthetics that stand out yet remain elegant. Every detail matters, from the spacing between letters to the choice of colors that define a mood.
                     </p>
                 </div>
                 <div class="work-number" aria-label="Athena Bundalian logo">
@@ -524,5 +528,20 @@
         <img src="hovermark.jpg" alt="">
         <span class="floating-icon-tooltip" aria-hidden="true">art commissions are open!</span>
     </a>
+    <script>
+        const aboutPhoto = document.getElementById('about-photo');
+        const aboutPhotoPosition = document.getElementById('about-photo-position');
+        const aboutPhotoSources = ['my-photo.jpg', 'my-photo1.jpg'];
+        let currentAboutPhoto = 0;
+
+        function showAboutPhoto(direction) {
+            currentAboutPhoto = (currentAboutPhoto + direction + aboutPhotoSources.length) % aboutPhotoSources.length;
+            aboutPhoto.src = aboutPhotoSources[currentAboutPhoto];
+            aboutPhotoPosition.textContent = `${currentAboutPhoto + 1} / ${aboutPhotoSources.length}`;
+        }
+
+        document.getElementById('about-photo-previous').addEventListener('click', () => showAboutPhoto(-1));
+        document.getElementById('about-photo-next').addEventListener('click', () => showAboutPhoto(1));
+    </script>
 </body>
 </html>

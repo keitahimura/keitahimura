@@ -232,13 +232,48 @@ h2 {
     align-items: center;
 }
 
-.about-grid > img {
-    display: block;
+.about-photo-viewer {
     width: 100%;
     max-width: 360px;
+    justify-self: center;
+}
+
+.about-photo-viewer > img {
+    display: block;
+    width: 100%;
     aspect-ratio: 3 / 4;
     object-fit: cover;
-    justify-self: center;
+}
+
+.about-photo-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.65rem;
+    color: var(--light-gray);
+    font-size: 0.7rem;
+}
+
+.about-photo-button {
+    padding: 0.35rem 0.55rem;
+    border: 1px solid #444;
+    background: rgba(10, 10, 10, 0.8);
+    color: var(--light-gray);
+    font: inherit;
+    cursor: pointer;
+}
+
+.about-photo-button:hover,
+.about-photo-button:focus-visible {
+    border-color: var(--red);
+    background: var(--red);
+    color: var(--white);
+}
+
+.about-photo-button:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 2px;
 }
 
 .image-placeholder {
@@ -1085,7 +1120,7 @@ footer {
         align-items: start;
     }
 
-    .about-grid > img {
+    .about-photo-viewer {
         max-width: 100%;
     }
 
@@ -1213,7 +1248,7 @@ footer {
         align-items: start;
     }
 
-    .about-grid > img {
+    .about-photo-viewer {
         max-width: 100%;
         align-self: start;
     }
